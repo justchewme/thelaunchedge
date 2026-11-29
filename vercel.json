@@ -2,8 +2,123 @@
   "version": 2,
   "redirects": [
     {
-      "source": "/essays/fractional-leadership/how-to-price-your-fractional-engagement",
-      "destination": "/essays#fractional-leadership",
+      "source": "/essays",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/essays/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/archive",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/blog",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:slug*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/post/:slug*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/article-:slug",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/article-:slug.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/about-us",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/about-us/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/about",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/about-me",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/our-story",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/team",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/our-team",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/services",
+      "destination": "/#work-with-me",
+      "permanent": true
+    },
+    {
+      "source": "/our-services",
+      "destination": "/#work-with-me",
+      "permanent": true
+    },
+    {
+      "source": "/service-page/:slug*",
+      "destination": "/#work-with-me",
+      "permanent": true
+    },
+    {
+      "source": "/services-1",
+      "destination": "/#work-with-me",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/#problem",
+      "permanent": true
+    },
+    {
+      "source": "/contact-us",
+      "destination": "/#problem",
+      "permanent": true
+    },
+    {
+      "source": "/contact-1",
+      "destination": "/#problem",
+      "permanent": true
+    },
+    {
+      "source": "/book-online",
+      "destination": "/#problem",
+      "permanent": true
+    },
+    {
+      "source": "/booking-calendar/:slug*",
+      "destination": "/#problem",
       "permanent": true
     },
     {
@@ -17,156 +132,6 @@
       "permanent": true
     },
     {
-      "source": "/Home.html:anchor",
-      "destination": "/:anchor",
-      "permanent": true
-    },
-    {
-      "source": "/archive",
-      "destination": "/essays",
-      "permanent": true
-    },
-    {
-      "source": "/essays/founder-craft",
-      "destination": "/essays#founder-craft",
-      "permanent": false
-    },
-    {
-      "source": "/essays/founder-craft/",
-      "destination": "/essays#founder-craft",
-      "permanent": false
-    },
-    {
-      "source": "/essays/asia-gtm",
-      "destination": "/essays#asia-gtm",
-      "permanent": false
-    },
-    {
-      "source": "/essays/asia-gtm/",
-      "destination": "/essays#asia-gtm",
-      "permanent": false
-    },
-    {
-      "source": "/essays/ai-native",
-      "destination": "/essays#ai-native",
-      "permanent": false
-    },
-    {
-      "source": "/essays/ai-native/",
-      "destination": "/essays#ai-native",
-      "permanent": false
-    },
-    {
-      "source": "/essays/growth-retention",
-      "destination": "/essays#growth-retention",
-      "permanent": false
-    },
-    {
-      "source": "/essays/growth-retention/",
-      "destination": "/essays#growth-retention",
-      "permanent": false
-    },
-    {
-      "source": "/essays/fractional-leadership",
-      "destination": "/essays#fractional-leadership",
-      "permanent": false
-    },
-    {
-      "source": "/essays/fractional-leadership/",
-      "destination": "/essays#fractional-leadership",
-      "permanent": false
-    },
-    {
-      "source": "/about",
-      "destination": "/about-us",
-      "permanent": true
-    },
-    {
-      "source": "/about-us/",
-      "destination": "/about-us",
-      "permanent": true
-    },
-    {
-      "source": "/about-me",
-      "destination": "/about-us",
-      "permanent": true
-    },
-    {
-      "source": "/our-story",
-      "destination": "/about-us",
-      "permanent": true
-    },
-    {
-      "source": "/team",
-      "destination": "/about-us",
-      "permanent": true
-    },
-    {
-      "source": "/our-team",
-      "destination": "/about-us",
-      "permanent": true
-    },
-    {
-      "source": "/services",
-      "destination": "/#offer",
-      "permanent": true
-    },
-    {
-      "source": "/our-services",
-      "destination": "/#offer",
-      "permanent": true
-    },
-    {
-      "source": "/service-page/:slug*",
-      "destination": "/#offer",
-      "permanent": true
-    },
-    {
-      "source": "/services-1",
-      "destination": "/#offer",
-      "permanent": true
-    },
-    {
-      "source": "/contact",
-      "destination": "/#contact",
-      "permanent": true
-    },
-    {
-      "source": "/contact-us",
-      "destination": "/#contact",
-      "permanent": true
-    },
-    {
-      "source": "/contact-1",
-      "destination": "/#contact",
-      "permanent": true
-    },
-    {
-      "source": "/book-online",
-      "destination": "/#contact",
-      "permanent": true
-    },
-    {
-      "source": "/booking-calendar/:slug*",
-      "destination": "/#contact",
-      "permanent": true
-    },
-    {
-      "source": "/blog",
-      "destination": "/essays",
-      "permanent": true
-    },
-    {
-      "source": "/blog/:slug*",
-      "destination": "/essays",
-      "permanent": true
-    },
-    {
-      "source": "/post/:slug*",
-      "destination": "/essays",
-      "permanent": true
-    },
-    {
       "source": "/home",
       "destination": "/",
       "permanent": true
@@ -174,6 +139,11 @@
     {
       "source": "/index.html",
       "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/Home.html:anchor",
+      "destination": "/:anchor",
       "permanent": true
     }
   ],
