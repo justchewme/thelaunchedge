@@ -70,6 +70,9 @@ html.lenis, html.lenis body { height: auto; }
 .nav.is-ink.is-solid { background: rgba(28, 27, 24, .86); box-shadow: 0 1px 0 rgba(245, 242, 236, .14); }
 .nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .wordmark { font-weight: 500; font-size: 1.12rem; letter-spacing: -.03em; display: inline-flex; align-items: baseline; gap: .34em; }
+.wordmark .mk { height: 1.7em; width: auto; align-self: center; margin-right: -.08em; overflow: visible; }
+.wordmark .mk__a { fill: var(--ink); }
+.wordmark .mk__f { fill: var(--blue); }
 .wordmark i { font-family: var(--serif); font-style: italic; font-weight: 300; font-size: 1.14em; letter-spacing: -.01em; }
 .nav__links { display: none; gap: 32px; font-size: 15px; }
 .nav__links a { opacity: .66; transition: opacity .25s; }
