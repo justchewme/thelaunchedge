@@ -73,6 +73,7 @@ html.lenis, html.lenis body { height: auto; }
 .wordmark .mk { height: 1.7em; width: auto; align-self: center; margin-right: -.08em; overflow: visible; }
 .wordmark .mk__a { fill: var(--ink); }
 .wordmark .mk__f { fill: var(--blue); }
+.nav.is-dark .mk__a { fill: var(--paper); }
 .wordmark i { font-family: var(--serif); font-style: italic; font-weight: 300; font-size: 1.14em; letter-spacing: -.01em; }
 .nav__links { display: none; gap: 32px; font-size: 15px; }
 .nav__links a { opacity: .66; transition: opacity .25s; }
