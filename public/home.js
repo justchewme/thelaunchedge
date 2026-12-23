@@ -18,6 +18,7 @@
       const res = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
       if (!res.ok) throw new Error();
       sent.style.display = 'block'; label.textContent = 'Sent';
+      sent.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' }); // the thank-you is never left below the screen
     } catch (_) { btn.disabled = false; label.textContent = label0; err.style.display = 'block'; }
   });
 
