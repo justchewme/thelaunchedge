@@ -43,9 +43,9 @@
     const next = () => { rows[i].classList.add('on'); i += 1; if (i < rows.length) job._t = setTimeout(next, i === 3 ? 700 : 620); };
     job._t = setTimeout(next, 260);
   };
-  jobs.forEach((job) => $('.yes', job).addEventListener('click', () => { const d = $('.job__done', job); job.classList.add('is-yes'); d.textContent = d.dataset.done; d.tabIndex = -1; d.focus({ preventScroll: true }); }));
+  jobs.forEach((job) => $('.yes', job).addEventListener('click', () => { const d = $('.job__done', job); d.style.minHeight = $('.job__ask', job).offsetHeight + 'px'; job.classList.add('is-yes'); d.textContent = d.dataset.done; d.tabIndex = -1; d.focus({ preventScroll: true }); }));
   const hero = $('.job[data-auto]');
-  if (hero && !reduce) { hero.dataset.step = '0'; setTimeout(() => play(hero), 1100); }
+  if (hero && !reduce) { hero.dataset.step = '0'; setTimeout(() => { if (!hero._met) play(hero); }, 1100); }
 
   // industries: tabs with arrow keys; without this script every industry simply shows in full
   const tabs = $$('[role=tab]'), panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')));
@@ -57,12 +57,8 @@
       t.addEventListener('keydown', (e) => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); pick((i + d + tabs.length) % tabs.length, true); } else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); pick(e.key === 'Home' ? 0 : tabs.length - 1, true); } });
     });
     const first = $('.job', panels[0]);
-    if (!reduce && 'IntersectionObserver' in window) { first.dataset.step = '0'; const jo = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { jo.disconnect(); if (!panels[0].hidden) play(first); } }, { threshold: .45 }); jo.observe(first); }
+    if (!reduce && 'IntersectionObserver' in window) { first.dataset.step = '0'; const jo = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { jo.disconnect(); if (!panels[0].hidden && !first._met) play(first); } }, { threshold: .45 }); jo.observe(first); }
   }
-
-  // WhatsApp pill: appears once the hero is behind you, steps aside while you read down a phone, hides at the contact section
-  const wap = $('#wapill'), contact = $('#problem'), ind = $('#industries'), phone = matchMedia('(max-width: 699px)'); let lastY = 0, down = true;
-  if (wap) { wap.classList.add('hide'); const upd = () => { const r = contact ? contact.getBoundingClientRect() : null; const q = ind.getBoundingClientRect(), inInd = q.top < innerHeight * .9 && q.bottom > innerHeight * .4; const inContact = r && r.top < innerHeight * 0.9 && r.bottom > 0; if (Math.abs(scrollY - lastY) > 6) { down = scrollY > lastY; lastY = scrollY; } wap.classList.toggle('hide', scrollY < innerHeight * 0.7 || inContact || inInd || (phone.matches && down)); }; addEventListener('scroll', upd, { passive: true }); upd(); }
 
   // gentle rise, once (works without GSAP)
   const rise = $$('[data-rise], [data-line]');
@@ -70,6 +66,11 @@
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
     rise.forEach((el) => io.observe(el));
   } else rise.forEach((el) => el.classList.add('in'));
+  // keyboard focus never lands on something that has not appeared yet
+  addEventListener('focusin', (e) => { const el = e.target.closest && e.target.closest('[data-rise]'); if (el) el.classList.add('in');
+    const job = e.target.closest && e.target.closest('.job[data-step]');
+    if (job && !job.classList.contains('is-yes')) { clearTimeout(job._t); job._met = true; $$('ol > li', job).forEach((r) => r.classList.add('on')); }
+  });
 
   window.__motionReady = true;
   if (reduce) return;
