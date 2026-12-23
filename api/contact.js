@@ -19,14 +19,15 @@ module.exports = async (req, res) => {
   // honeypot: bots fill the hidden field; pretend success and send nothing
   if (b.website) return res.status(200).json({ ok: true });
 
-  const ip = String((req.headers['x-forwarded-for'] || '').split(',')[0] || 'x').trim();
-  if (throttled(ip)) return res.status(429).json({ error: 'Too many requests' });
-
   const name = clip(b.name, 120), email = clip(b.email, 200), company = clip(b.company, 160), role = clip(b.role, 120),
     stage = clip(b.stage, 80), topic = clip(b.topic, 60), problem = clip(b.problem, 4000);
   if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || problem.length < 20) {
     return res.status(400).json({ error: 'Name, a valid email and the problem statement are required' });
   }
+
+  // counted only once the message is valid, so a mistyped email never locks a real visitor out
+  const ip = String((req.headers['x-forwarded-for'] || '').split(',')[0] || 'x').trim();
+  if (throttled(ip)) return res.status(429).json({ error: 'Too many requests' });
 
   const lines = [
     ['Name', name], ['Email', email], ['Company', company], ['Role', role], ['Stage / size', stage], ['Interested in', topic],

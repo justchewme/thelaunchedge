@@ -151,7 +151,7 @@
   "cleanUrls": true,
   "headers": [
     {
-      "source": "/fonts/(.*)",
+      "source": "/(fonts|vendor)/(.*)",
       "headers": [
         {
           "key": "Cache-Control",
